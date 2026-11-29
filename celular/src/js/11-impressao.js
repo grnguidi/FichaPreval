@@ -104,7 +104,8 @@ A["imprimir"] = () => {
   if (!div) { div = document.createElement("div"); div.id = "impressao"; document.body.appendChild(div); }
   div.innerHTML = folhaImpressao();
   document.documentElement.classList.add("imprimindo");
-  setTimeout(() => window.print(), 60);
+  void div.offsetHeight;   // monta a folha já, e imprime ainda dentro do toque (o Safari ignora print() fora dele)
+  window.print();
 };
 window.addEventListener("afterprint", () => document.documentElement.classList.remove("imprimindo"));
 
